@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trafik Puanı</title>
+<meta name="description" content="Trafik Puanı – oynayarak ehliyet sınavına hazırlık">
+<link rel="icon" href="img/ikon.png">
+<style>
+:root { --bg:#f7f7f9; --card:#fff; --text:#1c1c1e; --muted:#6b6b72; --accent:#c8102e; --line:#e3e3e8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121214; --card:#1d1d20; --text:#ececf0; --muted:#9a9aa3; --accent:#ff6b7f; --line:#2c2c31; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:760px; margin:0 auto; padding:24px 16px 48px; }
+nav { display:flex; gap:8px; justify-content:flex-end; margin-bottom:16px; }
+nav button { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:6px 14px; font:inherit; cursor:pointer; }
+nav button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+article { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 20px; margin-bottom:24px; }
+h1 { margin:0; font-size:1.6rem; }
+.app { margin:4px 0 16px; color:var(--muted); }
+.intro { font-weight:500; }
+h2 { font-size:1.1rem; margin:24px 0 6px; }
+p { margin:6px 0; }
+ul { margin:6px 0; padding-left:22px; }
+a { color:var(--accent); word-break:break-word; }
+.updated { color:var(--muted); font-size:.9rem; margin-top:24px; }
+.js article:not(.active) { display:none; }
+.disc { color:var(--muted); font-size:.92rem; }
+.links { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.links a { border:1px solid var(--line); border-radius:999px; padding:6px 14px; text-decoration:none; }
+img.ikon { width:72px; height:72px; border-radius:18px; display:block; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<main>
+<nav><button data-d="tr" onclick="dil('tr')">Türkçe</button><button data-d="en" onclick="dil('en')">English</button></nav>
+<article lang="tr" id="tr" class="active">
+<img class="ikon" src="img/ikon.png" alt="">
+<h1>Trafik Puanı</h1>
+<p class="app">Oynayarak ehliyet sınavına hazırlık</p>
+<p class="intro">Trafik Puanı; ders notları, konu testleri, deneme sınavları, trafik işaretleri, ikaz lambaları, 3D sürüş ve hikâye modu, kavşak bulmacaları, ilk yardım ve vites çalışmalarıyla ehliyet sınavına oyunla hazırlanmanızı sağlar.</p>
+<p class="disc">Trafik Puanı bağımsız bir eğitim uygulamasıdır; Millî Eğitim Bakanlığı, Emniyet Genel Müdürlüğü ya da başka bir resmî kurumla bağlantısı yoktur ve onları temsil etmez. Sorular özgündür, resmî sınav soruları değildir. Oyundaki ceza puanları temsilîdir; resmî kurallar için Karayolları Trafik Kanunu ve ilgili yönetmelikler esas alınmalıdır. İlk yardım bilgileri eğitim amaçlıdır; acil durumda 112'yi arayın.</p>
+<div class="links"><a href="privacy.html#tr">Gizlilik politikası</a><a href="mailto:tinywonders.yt@gmail.com">İletişim: tinywonders.yt@gmail.com</a></div>
+</article>
+<article lang="en" id="en">
+<img class="ikon" src="img/ikon.png" alt="">
+<h1>Trafik Puanı</h1>
+<p class="app">Prepare for the Turkish driving licence exam by playing</p>
+<p class="intro">Trafik Puanı helps you prepare for the driving licence exam with lesson notes, topic quizzes, practice exams, traffic signs, warning lights, 3D driving and story mode, junction puzzles, first aid and gear-shifting practice.</p>
+<p class="disc">Trafik Puanı is an independent educational app. It is not affiliated with, endorsed by or representing the Turkish Ministry of National Education, the General Directorate of Security or any other government body. Questions are original, not official exam questions. Penalty points in the game are illustrative; the official Highway Traffic Law and regulations apply. First aid information is for education only; in an emergency call 112.</p>
+<div class="links"><a href="privacy.html#en">Privacy policy</a><a href="mailto:tinywonders.yt@gmail.com">Contact: tinywonders.yt@gmail.com</a></div>
+</article>
+</main>
+<script>
+document.documentElement.classList.add('js');
+function dil(d){ document.querySelectorAll('article').forEach(a=>a.classList.toggle('active',a.id===d));
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  document.documentElement.lang=d; try{ history.replaceState(null,'','#'+d); }catch(e){} }
+dil(location.hash==='#en'||(!location.hash&&!/^tr/i.test(navigator.language||'tr'))?'en':'tr');
+</script>
+</body>
+</html>
